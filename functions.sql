@@ -1,0 +1,28 @@
+USE test;
+DELIMITER //
+CREATE FUNCTION mul(a INT, b INT)
+RETURNS INT 
+DETERMINISTIC
+BEGIN
+	RETURN a * b;
+END //
+DELIMITER ;
+
+DELIMITER //
+CREATE FUNCTION concateName(fistName varchar(20), lastName varchar(20))
+RETURNS VARCHAR(40)
+DETERMINISTIC
+BEGIN
+	RETURN concat(fistName, ' ', lastName);
+END //
+DELIMITER ;
+
+DELIMITER //
+CREATE FUNCTION checkDate()
+RETURNS DATE 
+NOT DETERMINISTIC
+BEGIN
+	RETURN NOW();
+END //
+DELIMITER ;
+select test.checkDate();
